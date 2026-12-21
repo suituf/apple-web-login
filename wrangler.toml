@@ -1,0 +1,8 @@
+name = "apple-web-login-api"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-16"
+workers_dev = true
+
+[vars]
+SOURCE_BASE_URL = "http://113.62.133.68:18081"
+ALLOWED_ORIGINS = ""

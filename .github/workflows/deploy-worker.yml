@@ -1,0 +1,42 @@
+name: Deploy Login API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate Wrangler configuration
+        env:
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          PAGES_ORIGIN: ${{ vars.PAGES_ORIGIN }}
+          SOURCE_BASE_URL: ${{ vars.SOURCE_BASE_URL }}
+          WORKER_NAME: ${{ vars.WORKER_NAME }}
+        run: node scripts/prepare-wrangler.mjs
+
+      - name: Deploy HTTPS login API
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy --config wrangler.generated.toml
+
+      - name: Show deployment URL
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          echo "### Login API deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "URL: $DEPLOYMENT_URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save deployment URL in the workflow summary
+        run: echo "Copy the deployment URL above into the repository variable LOGIN_API_BASE_URL, then rerun Deploy GitHub Pages."

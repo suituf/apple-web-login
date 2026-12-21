@@ -1,0 +1,16 @@
+{
+  "name": "apple-web-login",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-friendly web login bridge for users who cannot install the mobile app.",
+  "scripts": {
+    "start": "node src/local-server.mjs",
+    "test": "node --test",
+    "build:pages": "node scripts/build-pages.mjs",
+    "prepare:wrangler": "node scripts/prepare-wrangler.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
