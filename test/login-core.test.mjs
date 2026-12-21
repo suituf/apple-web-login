@@ -99,7 +99,7 @@ test("returns a clean failed login message without exposing upstream details", a
   });
 });
 
-test("maps an empty upstream 403 to a clear credential error", async () => {
+test("reports upstream access denial without blaming the credentials", async () => {
   resetRateLimiter();
   const fakeFetch = async () => new Response("", { status: 403 });
   const response = await handleApiRequest(
@@ -112,7 +112,7 @@ test("maps an empty upstream 403 to a clear credential error", async () => {
     ok: true,
     result: {
       success: false,
-      message: "账号或密码错误，请检查后重试",
+      message: "登录服务被源站拒绝，请联系管理员",
       upstream_status: 403,
     },
   });

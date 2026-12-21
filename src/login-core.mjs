@@ -209,9 +209,11 @@ export async function loginAgainstSource({
         ? payload.msg || payload.message
         : "";
     const fallbackMessage =
-      response.status === 401 || response.status === 403
+      response.status === 401
         ? "账号或密码错误，请检查后重试"
-        : `登录失败（HTTP ${response.status}）`;
+        : response.status === 403
+          ? "登录服务被源站拒绝，请联系管理员"
+          : `登录失败（HTTP ${response.status}）`;
     return {
       success: false,
       message: cleanMessage(
