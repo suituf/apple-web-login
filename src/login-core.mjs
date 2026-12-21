@@ -218,6 +218,7 @@ export async function loginAgainstSource({
         upstreamMessage,
         fallbackMessage,
       ),
+      upstream_status: response.status,
     };
   }
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
@@ -234,6 +235,11 @@ export async function loginAgainstSource({
         payload.msg || payload.message,
         "账号或密码错误，请检查后重试",
       ),
+      upstream_status: response.status,
+      upstream_code:
+        typeof payload.code === "string" || typeof payload.code === "number"
+          ? payload.code
+          : undefined,
     };
   }
   return { success: true, message: "登录成功" };
@@ -338,6 +344,12 @@ export async function handleApiRequest(request, env = {}) {
       result: {
         success: result.success === true,
         message: result.message,
+        ...(result.upstream_status !== undefined
+          ? { upstream_status: result.upstream_status }
+          : {}),
+        ...(result.upstream_code !== undefined
+          ? { upstream_code: result.upstream_code }
+          : {}),
       },
     },
     cors.header,

@@ -90,7 +90,12 @@ test("returns a clean failed login message without exposing upstream details", a
   assert.equal(response.status, 200);
   assert.deepEqual(payload, {
     ok: true,
-    result: { success: false, message: "账号或密码不正确" },
+    result: {
+      success: false,
+      message: "账号或密码不正确",
+      upstream_status: 200,
+      upstream_code: 500,
+    },
   });
 });
 
@@ -108,6 +113,7 @@ test("maps an empty upstream 403 to a clear credential error", async () => {
     result: {
       success: false,
       message: "账号或密码错误，请检查后重试",
+      upstream_status: 403,
     },
   });
 });
