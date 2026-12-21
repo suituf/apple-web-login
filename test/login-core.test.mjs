@@ -94,6 +94,24 @@ test("returns a clean failed login message without exposing upstream details", a
   });
 });
 
+test("maps an empty upstream 403 to a clear credential error", async () => {
+  resetRateLimiter();
+  const fakeFetch = async () => new Response("", { status: 403 });
+  const response = await handleApiRequest(
+    jsonRequest({ username: "user", password: "wrong-password" }),
+    { fetchImpl: fakeFetch },
+  );
+  const payload = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual(payload, {
+    ok: true,
+    result: {
+      success: false,
+      message: "账号或密码错误，请检查后重试",
+    },
+  });
+});
+
 test("enforces allowed GitHub Pages origins", async () => {
   resetRateLimiter();
   const env = {
