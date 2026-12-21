@@ -62,6 +62,27 @@ if (!token || !accountId) {
     fail("CLOUDFLARE_API_TOKEN is invalid, expired, or revoked.");
   }
 
+  const tokenId = String(verify.result?.id || "").trim();
+  if (tokenId) {
+    const tokenDetails = await cloudflare(
+      `/user/tokens/${encodeURIComponent(tokenId)}`,
+    );
+    const permissionNames = tokenDetails.success
+      ? (tokenDetails.result?.policies || [])
+          .flatMap((policy) => policy.permission_groups || [])
+          .map((group) => String(group.name || "").trim())
+          .filter(Boolean)
+      : [];
+    console.log(
+      JSON.stringify({
+        token_policy_query_http: tokenDetails.status,
+        token_policy_query_success: tokenDetails.success,
+        permission_names: permissionNames,
+        token_policy_error_codes: tokenDetails.errorCodes,
+      }),
+    );
+  }
+
   const accounts = await cloudflare("/accounts?per_page=50");
   const visibleAccounts = Array.isArray(accounts.result) ? accounts.result : [];
   console.log(
