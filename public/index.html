@@ -16,54 +16,7 @@
   </head>
   <body>
     <div class="page-shell">
-      <header class="topbar">
-        <a class="brand" href="./" aria-label="网格员网页登录首页">
-          <span class="brand-mark" aria-hidden="true">网</span>
-          <span class="brand-copy">
-            <strong>网格员网页登录</strong>
-            <small>无需安装 App</small>
-          </span>
-        </a>
-        <span class="safe-badge">
-          <i aria-hidden="true"></i>
-          加密传输
-        </span>
-      </header>
-
-      <main class="login-layout">
-        <section class="intro-panel" aria-labelledby="introTitle">
-          <p class="eyebrow">WEB LOGIN BRIDGE</p>
-          <h1 id="introTitle">用手机浏览器<br>也能完成登录</h1>
-          <p class="intro-copy">
-            适用于无法安装 App 的 iPhone 和 iPad 用户。输入原账号与密码，
-            系统将使用与 App 相同的安全方式提交登录并返回结果。
-          </p>
-
-          <div class="feature-list">
-            <article class="feature-item">
-              <span class="feature-icon" aria-hidden="true">01</span>
-              <div>
-                <strong>无需下载安装</strong>
-                <p>Safari、微信内置浏览器或电脑浏览器均可打开。</p>
-              </div>
-            </article>
-            <article class="feature-item">
-              <span class="feature-icon" aria-hidden="true">02</span>
-              <div>
-                <strong>密码加密提交</strong>
-                <p>后端使用 App 登录公钥进行 RSA 加密后转发。</p>
-              </div>
-            </article>
-            <article class="feature-item">
-              <span class="feature-icon" aria-hidden="true">03</span>
-              <div>
-                <strong>不保存登录凭据</strong>
-                <p>网页不记录密码，后端也不会把登录令牌返回给浏览器。</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
+      <main class="single-login">
         <section class="login-card" aria-labelledby="formTitle">
           <div class="card-heading">
             <div>
@@ -90,7 +43,7 @@
                 autocorrect="off"
                 spellcheck="false"
                 maxlength="100"
-                placeholder="请输入手机号或登录账号"
+                placeholder="请输入登录账号"
                 required
               >
             </label>
@@ -153,11 +106,6 @@
           </div>
         </section>
       </main>
-
-      <footer class="footer">
-        <span>网格员网页登录服务</span>
-        <span>仅用于账号登录验证</span>
-      </footer>
     </div>
 
     <noscript>
